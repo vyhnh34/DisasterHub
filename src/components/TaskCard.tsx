@@ -84,25 +84,29 @@ export default function TaskCard({ mission, onAccept }: TaskCardProps) {
                         ACCEPT MISSION
                     </Button>
                 ) : (
-                    <Box
+                    <Button
+                        variant="outlined"
+                        color="success"
+                        fullWidth
+                        onClick={() => onAccept(mission.id)} // Will be handled as 'toggle' in parent
+                        startIcon={<CheckSquare size={18} />}
                         sx={{
-                            width: '100%',
                             height: 60,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: 1,
-                            bgcolor: 'rgba(34, 197, 94, 0.1)',
-                            color: 'success.main',
-                            border: '1px dashed',
-                            borderColor: 'success.main'
+                            borderWidth: '2px',
+                            fontWeight: 'bold',
+                            '&:hover': {
+                                borderWidth: '2px',
+                                bgcolor: 'rgba(34, 197, 94, 0.1)',
+                                '&:after': {
+                                    content: '" (UNACCEPT)"',
+                                }
+                            }
                         }}
                     >
-                        <CheckSquare size={18} />
-                        <Typography variant="button">IN PROGRESS</Typography>
-                    </Box>
+                        IN PROGRESS
+                    </Button>
                 )}
             </CardActions>
-        </Card>
+        </Card >
     );
 }
