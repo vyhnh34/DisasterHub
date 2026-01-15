@@ -1,19 +1,23 @@
 
-import connectDB, { Mission } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { fetchFromBackend } from '@/lib/api-client';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
     try {
-        await connectDB();
-        const missions = await Mission.find({ status: 'pending_approval' })
-            .populate('volunteer_id', 'name status location')
-            .populate('incident_id', 'description severity location')
-            .sort({ _id: -1 });
+        // Fetch all missions
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const allMissions: any[] = await fetchFromBackend('/api/mission');
 
-        return NextResponse.json(missions);
-    } catch {
-        return NextResponse.json({ error: 'Failed to fetch missions' }, { status: 500 });
+        // Filter for pending/awaiting approval
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const pendingMissions = allMissions.filter((m: any) =>
+            m.workflow_step === 'Awaiting_EOC_Approval'
+        );
+
+        return NextResponse.json(pendingMissions);
+    } catch (error) {
+        return NextResponse.json({ error: String(error) }, { status: 500 });
     }
 }

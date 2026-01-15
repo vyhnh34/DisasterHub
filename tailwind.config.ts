@@ -9,36 +9,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#141218", // M3 Surface
-        foreground: "#E6E1E5", // M3 On Surface
+        background: "#1F2937", // Tactical Matte Gray
+        foreground: "#E5E7EB", // High contrast text
 
-        // M3 Sys Colors
-        "m3-surface": "#141218",
-        "m3-surface-container": "#211F26", // Surface Container
-        "m3-surface-container-high": "#2B2930", // Surface Container High
+        // Tactical Palette
+        "tac-bg": "#1F2937",
+        "tac-panel": "#111827", // Darker panel
+        "tac-border": "#374151", // Border gray
 
         // Primary Actions -> Safety Yellow
-        "m3-primary": "#FACC15",
-        "m3-on-primary": "#000000", // High contrast on Yellow
-        "m3-primary-container": "#5C4D00", // Darker yellow/gold
-        "m3-on-primary-container": "#FFEEA9",
-
-        // Secondary (Volunteers/Brand) -> Purple
-        "m3-secondary": "#D0BCFF",
-        "m3-on-secondary": "#381E72",
+        "tac-primary": "#FACC15",
+        "tac-on-primary": "#000000",
 
         // Status -> Terminal Green
-        "m3-tertiary": "#22C55E",
-        "m3-on-tertiary": "#000000",
+        "tac-success": "#22C55E",
 
         // Warnings -> Alert Red
-        "m3-error": "#EF4444",
-        "m3-on-error": "#FFFFFF",
+        "tac-alert": "#EF4444",
 
-        // Legacy/Custom mappings
-        void: "#141218",
-        glass: "#2B2930",
-        "glass-border": "#49454F",
+        // Mppings for legacy compat
+        "m3-surface": "#1F2937",
+        "m3-surface-container": "#111827",
+        "m3-primary": "#FACC15",
+        "m3-on-primary": "#000000",
+        "m3-secondary": "#22C55E",
+        "m3-on-secondary": "#000000",
+        "m3-tertiary": "#EF4444",
+        "m3-error": "#EF4444",
+
+        void: "#1F2937",
+        glass: "#111827",
+        "glass-border": "#374151",
+      },
+      fontFamily: {
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
       },
     },
   },

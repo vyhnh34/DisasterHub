@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Sidebar from "@/components/Sidebar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -26,9 +27,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex h-screen bg-tac-bg text-foreground overflow-hidden`}
       >
-        {children}
+        <Sidebar />
+        <div className="flex-1 flex flex-col h-full overflow-hidden">
+          {children}
+        </div>
       </body>
     </html>
   );

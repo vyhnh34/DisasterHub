@@ -3,6 +3,7 @@
 
 import connectDB, { Mission, Volunteer } from '@/lib/db';
 import { revalidatePath } from 'next/cache';
+import { fetchFromBackend } from '@/lib/api-client';
 
 export async function approveMission(missionId: string) {
     try {
@@ -23,5 +24,29 @@ export async function approveMission(missionId: string) {
     } catch (error) {
         console.error('Failed to approve mission:', error);
         return { success: false, error: 'Failed to approve mission' };
+    }
+}
+
+export async function rejectMission(missionId: string) {
+    // 1. Send rejection to backend
+    await fetchFromBackend(`/api/mission/${missionId}/reject`, {
+        method: 'POST'
+    });
+
+    // 2. Revalidate to update UI
+    revalidatePath('/');
+}
+
+export async function dispatchIncident(incidentId: string) {
+    try {
+        await fetchFromBackend(`/api/incident/${incidentId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ dispatched: true })
+        });
+        revalidatePath('/'); // Revalidate dashboard to reflect new status
+        return { success: true };
+    } catch (error) {
+        console.error('Failed to dispatch incident:', error);
+        return { success: false, error: 'Failed to dispatch' };
     }
 }

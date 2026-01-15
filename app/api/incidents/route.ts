@@ -1,15 +1,27 @@
 
-import connectDB, { Incident } from '@/lib/db';
 import { NextResponse } from 'next/server';
-
-export const dynamic = 'force-dynamic';
+import { fetchFromBackend } from '@/lib/api-client';
 
 export async function GET() {
     try {
-        await connectDB();
-        const incidents = await Incident.find({});
-        return NextResponse.json(incidents);
-    } catch {
-        return NextResponse.json({ error: 'Failed to fetch incidents' }, { status: 500 });
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const incidents: any[] = await fetchFromBackend('/api/incident');
+
+        // Map Backend Schema -> Frontend Schema
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const mappedIncidents = incidents.map((inc: any) => ({
+            _id: inc._id,
+            description: inc.description,
+            type: inc.type?.toLowerCase().replace(' ', '_'),
+            severity: 'high', // Defaulting since backend might not send it 
+            status: inc.status?.toLowerCase(),
+            location: inc.location,
+            needs: inc.needs || [],
+            dispatched: inc.dispatched || false
+        }));
+
+        return NextResponse.json(mappedIncidents);
+    } catch (error) {
+        return NextResponse.json({ error: String(error) }, { status: 500 });
     }
 }

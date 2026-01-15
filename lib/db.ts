@@ -58,6 +58,10 @@ async function connectDB() {
 export const Volunteer = mongoose.models.Volunteer || mongoose.model('Volunteer', new Schema({
     name: String,
     status: String,
+    inventory: {
+        medical_kits: { type: Number, default: 0 },
+        water_packs: { type: Number, default: 0 }
+    },
     location: {
         type: { type: String, default: 'Point' },
         coordinates: [Number]
@@ -80,6 +84,14 @@ export const Mission = mongoose.models.Mission || mongoose.model('Mission', new 
     incident_id: Schema.Types.ObjectId,
     status: String,
     plan_details: String
+}));
+
+export const Resource = mongoose.models.Resource || mongoose.model('Resource', new Schema({
+    name: String,
+    quantity: Number,
+    max_capacity: Number,
+    location: String,
+    status: String // 'Normal', 'Low Stock', 'Critical'
 }));
 
 export default connectDB;
