@@ -1,3 +1,6 @@
+> [!WARNING]
+> Hackathon services cannot connect to the MongoDB Atlas database. This branch/version was made to capture screenshots specifically using dummy data.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
